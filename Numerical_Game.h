@@ -5,6 +5,7 @@
 
 
 
+
 class NumericalBoard:public bgf::Board<int>{
     private:
         
@@ -19,3 +20,15 @@ class NumericalBoard:public bgf::Board<int>{
         std::vector<int>available_numbers(int marker)const;
         
 };  
+
+class NumericalConsoleUI : public bgf::ConsoleUI<int>
+{
+public:
+    NumericalConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<int>>, 2>
+    setup_players() override;
+
+    std::optional<bgf::Move<int>>
+    get_human_move(const bgf::Player<int>& player) override;
+};

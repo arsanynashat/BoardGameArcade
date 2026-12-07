@@ -1,5 +1,5 @@
 #include "Numerical_Game.h"
-
+using namespace std;
 NumericalBoard::NumericalBoard():bgf::Board<int>(3,3,0){
 
 }
@@ -83,4 +83,112 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const{
         }
     }
     return moves;
+}
+
+// Constructor
+NumericalConsoleUI::NumericalConsoleUI()
+    : bgf::ConsoleUI<int>(3)
+{
+}
+
+array<shared_ptr<bgf::Player<int>>, 2>
+NumericalConsoleUI::setup_players()
+{
+    array<shared_ptr<bgf::Player<int>>, 2> players;
+
+    cout << "\n--- Player 1 (Odd Numbers) ---\n";
+
+    string name1 = prompt_player_name("Player 1");
+    bgf::PlayerType type1 = prompt_player_type("Player 1");
+
+    if (type1 == bgf::PlayerType::RANDOM)
+    {
+        players[0] = make_shared<bgf::RandomPlayer<int>>(name1, 1);
+    }
+    else
+    {
+        players[0] = make_shared<bgf::Player<int>>(
+            name1, 1, bgf::PlayerType::HUMAN
+        );
+    }
+
+    cout << "\n--- Player 2 (Even Numbers) ---\n";
+
+    string name2 = prompt_player_name("Player 2");
+    bgf::PlayerType type2 = prompt_player_type("Player 2");
+
+    if (type2 == bgf::PlayerType::RANDOM)
+    {
+        players[1] = make_shared<bgf::RandomPlayer<int>>(name2, 2);
+    }
+    else
+    {
+        players[1] = make_shared<bgf::Player<int>>(
+            name2, 2, bgf::PlayerType::HUMAN
+        );
+    }
+
+    return players;
+}
+optional<bgf::Move<int>>
+NumericalConsoleUI::get_human_move(const bgf::Player<int>& player)
+{
+    int x, y, num;
+
+    const NumericalBoard* numericalBoard =
+        dynamic_cast<const NumericalBoard*>(player.get_board_ptr());
+
+    if (numericalBoard != nullptr)
+    {
+        cout << "\nAvailable numbers: ";
+
+        vector<int> numbers =
+            numericalBoard->available_numbers(player.get_symbol());
+
+        for (int n : numbers)
+            cout << n << " ";
+
+        cout << "\n";
+    }
+
+    while (true)
+    {
+        cout << "\nEnter row (0-2), column (0-2), and number: ";
+
+        if (!(cin >> x >> y >> num))
+        {
+            cout << "Invalid input!\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        if (x < 0 || x > 2 || y < 0 || y > 2)
+        {
+            cout << "Invalid position!\n";
+            continue;
+        }
+
+        if (num < 1 || num > 9)
+        {
+            cout << "Number must be from 1 to 9!\n";
+            continue;
+        }
+
+        if (player.get_symbol() == 1 && num % 2 == 0)
+        {
+            cout << "You must choose an odd number!\n";
+            continue;
+        }
+
+        if (player.get_symbol() == 2 && num % 2 != 0)
+        {
+            cout << "You must choose an even number!\n";
+            continue;
+        }
+
+        break;
+    }
+
+    return bgf::Move<int>(x, y, num);
 }
