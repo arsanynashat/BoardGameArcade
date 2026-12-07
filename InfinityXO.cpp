@@ -88,3 +88,48 @@ vector<bgf::Move<char>> InfinityXOBoard::get_valid_moves(char symbol) const
     
     return valid_moves;
 }
+
+// ############# InfinityXOConsoleUI #############
+
+InfinityXOConsoleUI::InfinityXOConsoleUI() : bgf::ConsoleUI<char>(3)
+{
+
+}
+
+shared_ptr<bgf::Player<char>> InfinityXOConsoleUI::create_player(const string& label, char symbol)
+{
+    string player_name = prompt_player_name(label);
+    
+    bgf::PlayerType player_type = prompt_player_type(label);
+
+    switch(player_type)
+    {
+        case bgf::PlayerType::RANDOM:
+            return make_shared<bgf::RandomPlayer<char>>(player_name, symbol);
+        case bgf::PlayerType::HUMAN:
+        default:
+            return make_shared<bgf::Player<char>>(player_name, symbol, bgf::PlayerType::HUMAN);
+    }
+}
+
+array<shared_ptr<bgf::Player<char>>, 2> InfinityXOConsoleUI::setup_players()
+{
+    return { create_player("Player X", 'X'), create_player("Player O", 'O')};
+}
+
+optional<bgf::Move<char>> InfinityXOConsoleUI::get_human_move(const bgf::Player<char>& player)
+{
+    int x, y;
+
+    cout << "\n" << player.get_name() << " (" << player.get_symbol() << "), please enter x and y (FROM 0 to 2): ";
+
+    while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2)
+    {
+        cin.clear();
+        cin.ignore(10000, '\n');
+
+        cout << "Invalid input. Please enter x and y (MUST be from 0 to 2): ";
+    }
+
+    return bgf::Move<char>(x, y, player.get_symbol());
+}
