@@ -1,7 +1,6 @@
-// File with team details and who did which part of the code
 SECTION:       S03, S04, S23, S24
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      A3_S03_S04_S23_S24_Part1_Esraa_20250895_20250896_20250898_20250686.zip
 
 ID1:           20250895
 NAME1:         Arasny Nashat
@@ -20,5 +19,3 @@ NAME4:         Moamen Osama
 FILES4:        Numerical_Game.h, Numerical_Game.cpp
 
 GITHUB:        https://github.com/arsanynashat/BoardGameArcade.git
-VIDEO_DESIGN:  
-VIDEO_GUI:     
