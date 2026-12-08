@@ -134,7 +134,7 @@ optional<bgf::Move<int>>
 NumericalConsoleUI::get_human_move(const bgf::Player<int>& player)
 {
     int x, y, num;
-
+    vector<int> numbers;
     const NumericalBoard* numericalBoard =
         dynamic_cast<const NumericalBoard*>(player.get_board_ptr());
 
@@ -142,7 +142,7 @@ NumericalConsoleUI::get_human_move(const bgf::Player<int>& player)
     {
         cout << "\nAvailable numbers: ";
 
-        vector<int> numbers =
+        numbers =
             numericalBoard->available_numbers(player.get_symbol());
 
         for (int n : numbers)
@@ -185,6 +185,21 @@ NumericalConsoleUI::get_human_move(const bgf::Player<int>& player)
         {
             cout << "You must choose an even number!\n";
             continue;
+        }
+
+        bool found=false;
+        for (int n:numbers){
+            if(n==num){
+                found=true;
+            }
+        }
+        if (!found){
+            cout << "Not available, Availabe numbers: ";
+            for (int n:numbers) {
+                cout << n << " ";
+            }
+            cout << "\n";
+            continue;   
         }
 
         break;
