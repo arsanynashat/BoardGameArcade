@@ -1,49 +1,53 @@
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
+#include "InfinityXO.h"
 #include "Numerical_Game.h"
+#include "Game.h"
+
 #include <iostream>
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
-    auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-void play_numerical(){
-    auto ui = std::make_shared<NumericalConsoleUI>();
-    auto board = std::make_shared<NumericalBoard>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<int> game(board, players, ui);
-    game.run();
-}
+using namespace std;
 
-int main() {
-    while (true) {
-        std::cout << "\n==============================\n"
+void menu(const vector <unique_ptr<Game>>& games)
+{
+    while (true) 
+    {
+        cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Numerical Game (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+            << "==============================\n";
+
+        for (size_t i = 0; i < games.size(); i++)
+        {
+            cout <<"[" << i + 1 << "] " << games[i]->get_name() << "\n";
+        }
+
+        cout << "[0] Exit\nChoose: ";
 
         int choice;
-        if (!(std::cin >> choice)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        if (!(cin >> choice) || choice < 0 || choice > static_cast<int>(games.size()))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Invalid input. Please enter a number from (0 to " << games.size() << ").\n";
+
             continue;
         }
 
         if (choice == 0) break;
 
-        switch (choice) {
-        case 1:
-            play_numerical();
-            break;
-        default:
-            std::cout << "Invalid choice. Try again.\n";
-            break;
-        }
+        games[choice - 1]->play();
     }
+}
+
+int main() 
+{
+    vector <unique_ptr<Game>> games;
+
+    games.push_back(make_unique<ConsoleGame<int, NumericalBoard, NumericalConsoleUI>>("Numerical XO"));
+    games.push_back(make_unique<ConsoleGame<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity XO"));
+
+    menu(games);
+
     return 0;
 }
