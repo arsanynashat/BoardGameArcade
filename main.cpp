@@ -2,6 +2,8 @@
 #include "InfinityXO.h"
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
+#include "SUS_Game.h"
+
 #include "Game.h"
 
 #include <iostream>
@@ -48,6 +50,7 @@ int main()
     games.push_back(make_unique<ConsoleGame<int, NumericalBoard, NumericalConsoleUI>>("Numerical XO"));
     games.push_back(make_unique<ConsoleGame<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity XO"));
     games.push_back(make_unique<ConsoleGame<char, MemoryXOBoard, XOConsoleUI>>("Memory XO")); // Used The Parent XO-Game Console
+    games.push_back(make_unique<ConsoleGame<char, SUSBoard, SUSConsoleUI>>("SUS"));
     menu(games);
 
     return 0;
