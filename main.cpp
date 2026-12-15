@@ -49,7 +49,7 @@ int main()
 
     games.push_back(make_unique<ConsoleGame<int, NumericalBoard, NumericalConsoleUI>>("Numerical XO"));
     games.push_back(make_unique<ConsoleGame<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity XO"));
-    games.push_back(make_unique<ConsoleGame<char, MemoryXOBoard, XOConsoleUI>>("Memory XO")); // Used The Parent XO-Game Console
+    games.push_back(make_unique<ConsoleGame<char, MemoryXOBoard, MemoryXOConsoleUI>>("Memory XO")); 
     games.push_back(make_unique<ConsoleGame<char, SUSBoard, SUSConsoleUI>>("SUS"));
     menu(games);
 
