@@ -6,6 +6,8 @@
 #include "Four_in_row.h"
 #include "pyramids.h"
 #include "FourByFour.h"
+#include "MisereXO.h"
+#include "DiamondXO.h"
 #include "Game.h"
 
 #include <iostream>
@@ -59,8 +61,8 @@ int main()
     games.push_back(make_unique<ConsoleGame<char, FourByFourBoard, FourByFourConsoleUI>>("4x4 XO"));
     games.push_back(make_unique<ConsoleGame<char, PyramidBoard, PyramidConsoleUI>>("Pyramid XO"));
 
-
-
+    games.push_back(make_unique<ConsoleGame<char, MisereXOBoard, MisereXOConsoleUI>>("Misere XO"));
+    games.push_back(make_unique<ConsoleGame<char, DiamondXOBoard, DiamondXOConsoleUI>>("Diamond XO"));
 
     menu(games);
 
