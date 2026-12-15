@@ -3,7 +3,8 @@
 #include "Numerical_Game.h"
 #include "Memory_Game.h"
 #include "SUS_Game.h"
-
+#include "pyramids.h"
+#include "FourByFour.h"
 #include "Game.h"
 
 #include <iostream>
@@ -51,6 +52,13 @@ int main()
     games.push_back(make_unique<ConsoleGame<char, InfinityXOBoard, InfinityXOConsoleUI>>("Infinity XO"));
     games.push_back(make_unique<ConsoleGame<char, MemoryXOBoard, MemoryXOConsoleUI>>("Memory XO")); 
     games.push_back(make_unique<ConsoleGame<char, SUSBoard, SUSConsoleUI>>("SUS"));
+
+    games.push_back(make_unique<ConsoleGame<char, FourByFourBoard, FourByFourConsoleUI>>("4x4 XO"));
+    games.push_back(make_unique<ConsoleGame<char, PyramidBoard, PyramidConsoleUI>>("Pyramid XO"));
+
+
+
+
     menu(games);
 
     return 0;
