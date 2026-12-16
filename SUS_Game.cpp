@@ -3,10 +3,26 @@
 #include <limits>
 
 
-SUSBoard::SUSBoard():XOBoard(){
+SUSBoard::SUSBoard():bgf::Board<char>(3, 3, BLANK){ 
 }
+
+
+bool SUSBoard::xo_update_board(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    char sym = move.get_symbol();
+
+    if (!in_bounds(x, y) || board[x][y] != BLANK) {
+        return false;
+    }
+
+    board[x][y] = sym;
+    ++n_moves;
+    return true;
+}
+
 bool SUSBoard::update_board(const bgf::Move<char> &move){
-    bool placed = XOBoard::update_board(move);
+    bool placed = xo_update_board(move); 
     if (placed){
         int total = count_sus(move.get_x(),move.get_y()); // After each move, we count how many sus's got from it
         if (move.get_symbol()=='S'){
@@ -96,7 +112,22 @@ bool SUSBoard::is_lose(const bgf::Player<char> &player)const {
     return false;
 }
 
-SUSConsoleUI::SUSConsoleUI():XOConsoleUI(){
+
+std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    moves.reserve(9 - n_moves);
+
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < columns; ++j) {
+            if (board[i][j] == BLANK) {
+                moves.emplace_back(i, j, symbol);
+            }
+        }
+    }
+    return moves;
+}
+
+SUSConsoleUI::SUSConsoleUI():bgf::ConsoleUI<char>(3){ 
 
 }
 // Copied the prompt_type function to lambda function and removed the Smart Option,
@@ -123,8 +154,6 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players() 
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        case bgf::PlayerType::AI:
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
@@ -135,4 +164,19 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players() 
         create_player("Player 1 (S)", 'S'),
         create_player("Player 2 (U)", 'U')
     };
+}
+
+
+std::optional<bgf::Move<char>> SUSConsoleUI::get_human_move(const bgf::Player<char>& player) {
+    int x, y;
+    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
+        << "), enter x and y (0 to 2): ";
+
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+    }
+
+    return bgf::Move<char>(x, y, player.get_symbol());
 }
