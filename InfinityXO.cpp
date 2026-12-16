@@ -98,18 +98,28 @@ InfinityXOConsoleUI::InfinityXOConsoleUI() : bgf::ConsoleUI<char>(3)
 
 shared_ptr<bgf::Player<char>> InfinityXOConsoleUI::create_player(const string& label, char symbol)
 {
-    string player_name = prompt_player_name(label);
-    
-    bgf::PlayerType player_type = prompt_player_type(label);
+    string player_name;
+    cout << "Enter " << label << " name: ";
+    getline(cin >> ws, player_name);
 
-    switch(player_type)
+    cout << "Choose " << label << " type:\n"
+         << "1. Human\n"
+         << "2. Random Computer\n> ";
+
+    int choice;
+    while (!(cin >> choice) || choice < 1 || choice > 2)
     {
-        case bgf::PlayerType::RANDOM:
-            return make_shared<bgf::RandomPlayer<char>>(player_name, symbol);
-        case bgf::PlayerType::HUMAN:
-        default:
-            return make_shared<bgf::Player<char>>(player_name, symbol, bgf::PlayerType::HUMAN);
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice. Enter 1 or 2: ";
     }
+
+    if (choice == 2)
+    {
+        return make_shared<bgf::RandomPlayer<char>>(player_name, symbol);
+    }
+
+    return make_shared<bgf::Player<char>>(player_name, symbol, bgf::PlayerType::HUMAN);
 }
 
 array<shared_ptr<bgf::Player<char>>, 2> InfinityXOConsoleUI::setup_players()

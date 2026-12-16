@@ -23,6 +23,8 @@ class NumericalBoard:public bgf::Board<int>{
 
 class NumericalConsoleUI : public bgf::ConsoleUI<int>
 {
+private:
+    std::shared_ptr<bgf::Player<int>> create_player(const std::string& label, int symbol);
 public:
     NumericalConsoleUI();
 
