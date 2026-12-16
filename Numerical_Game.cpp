@@ -91,45 +91,45 @@ NumericalConsoleUI::NumericalConsoleUI()
 {
 }
 
-array<shared_ptr<bgf::Player<int>>, 2>
-NumericalConsoleUI::setup_players()
+shared_ptr<bgf::Player<int>> NumericalConsoleUI::create_player(const string& label, int symbol)
+{
+    string player_name;
+    cout << "Enter " << label << " name: ";
+    getline(cin >> ws, player_name);
+
+    cout << "Choose " << label << " type:\n"
+         << "1. Human\n"
+         << "2. Random Computer\n> ";
+
+    int choice;
+    while (!(cin >> choice) || choice < 1 || choice > 2)
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice. Enter 1 or 2: ";
+    }
+
+    if (choice == 2)
+    {
+        return make_shared<bgf::RandomPlayer<int>>(player_name, symbol);
+    }
+
+    return make_shared<bgf::Player<int>>(player_name, symbol, bgf::PlayerType::HUMAN);
+}
+
+array<shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players()
 {
     array<shared_ptr<bgf::Player<int>>, 2> players;
 
     cout << "\n--- Player 1 (Odd Numbers) ---\n";
-
-    string name1 = prompt_player_name("Player 1");
-    bgf::PlayerType type1 = prompt_player_type("Player 1");
-
-    if (type1 == bgf::PlayerType::RANDOM)
-    {
-        players[0] = make_shared<bgf::RandomPlayer<int>>(name1, 1);
-    }
-    else
-    {
-        players[0] = make_shared<bgf::Player<int>>(
-            name1, 1, bgf::PlayerType::HUMAN
-        );
-    }
+    players[0] = create_player("Player 1", 1);
 
     cout << "\n--- Player 2 (Even Numbers) ---\n";
-
-    string name2 = prompt_player_name("Player 2");
-    bgf::PlayerType type2 = prompt_player_type("Player 2");
-
-    if (type2 == bgf::PlayerType::RANDOM)
-    {
-        players[1] = make_shared<bgf::RandomPlayer<int>>(name2, 2);
-    }
-    else
-    {
-        players[1] = make_shared<bgf::Player<int>>(
-            name2, 2, bgf::PlayerType::HUMAN
-        );
-    }
+    players[1] = create_player("Player 2", 2);
 
     return players;
 }
+
 optional<bgf::Move<int>>
 NumericalConsoleUI::get_human_move(const bgf::Player<int>& player)
 {
@@ -194,7 +194,7 @@ NumericalConsoleUI::get_human_move(const bgf::Player<int>& player)
             }
         }
         if (!found){
-            cout << "Not available, Availabe numbers: ";
+            cout << "Not available, Available numbers: ";
             for (int n:numbers) {
                 cout << n << " ";
             }
