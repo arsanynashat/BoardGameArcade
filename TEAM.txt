@@ -4,11 +4,11 @@ ZIP_FILE:      A3_S03_S04_S23_S24_Part2_Esraa_20250895_20250896_20250898_2025068
 
 ID1:           20250895
 NAME1:         Arasny Nashat
-FILES1:        Numerical_Game.h, Numerical_Game.cpp, InfinityXO.h, InfinityXO.cpp, Memory_Game.h, Memory_Game.cpp,, WordXO.h, WordXO.cpp, XO5x5.h, XO5x5.cpp
+FILES1:        Numerical_Game.h, Numerical_Game.cpp, InfinityXO.h, InfinityXO.cpp, Memory_Game.h, Memory_Game.cpp, WordXO.h, WordXO.cpp, XO5x5.h, XO5x5.cpp
 
 ID2:           20250896
 NAME2:         Amr Mahmoud
-FILES2:        Numerical_Game.h, Numerical_Game.cpp, InfinityXO.h, InfinityXO.cpp, Memory_Game.h, Memory_Game.cpp,, MisereXO.h, MisereXO.cpp, DiamondXO.h, DiamondXO.cpp, Game.h, main.cpp
+FILES2:        Numerical_Game.h, Numerical_Game.cpp, InfinityXO.h, InfinityXO.cpp, Memory_Game.h, Memory_Game.cpp, MisereXO.h, MisereXO.cpp, DiamondXO.h, DiamondXO.cpp, Game.h, main.cpp
 
 ID3:           20250898
 NAME3:         Abdallah Wael
